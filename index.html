@@ -3,7 +3,1619 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Sprout — People-First AI Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --green: #00a651;
+        --green-dark: #008c45;
+        --green-light: #e6f9ee;
+        --purple: #6b3fa0;
+        --dark: #1a1a2e;
+        --text: #4a4a5a;
+        --text-light: #7a7a8a;
+        --bg: #ffffff;
+        --bg-light: #f8f9fc;
+        --border: #e8e8ef;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--dark);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* ===== Animations ===== */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes scaleUp {
+        from {
+          opacity: 0;
+          transform: scale(0.92);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+
+      @keyframes slideFromLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-60px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideFromRight {
+        from {
+          opacity: 0;
+          transform: translateX(60px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .anim-up {
+        animation: fadeInUp 0.8s ease forwards;
+        opacity: 0;
+      }
+      .anim-down {
+        animation: fadeInDown 0.6s ease forwards;
+        opacity: 0;
+      }
+      .anim-scale {
+        animation: scaleUp 0.8s ease forwards;
+        opacity: 0;
+      }
+      .anim-left {
+        animation: slideFromLeft 0.8s ease forwards;
+        opacity: 0;
+      }
+      .anim-right {
+        animation: slideFromRight 0.8s ease forwards;
+        opacity: 0;
+      }
+
+      .d1 {
+        animation-delay: 0.1s;
+      }
+      .d2 {
+        animation-delay: 0.25s;
+      }
+      .d3 {
+        animation-delay: 0.4s;
+      }
+      .d4 {
+        animation-delay: 0.55s;
+      }
+      .d5 {
+        animation-delay: 0.7s;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(35px);
+        transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ===== HEADER ===== */
+      header {
+        background: var(--bg);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid var(--border);
+        transition: box-shadow 0.3s ease;
+      }
+
+      header.scrolled {
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.9rem 2rem;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+      }
+
+      .logo-icon {
+        width: 36px;
+        height: 36px;
+        background: var(--green);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .logo-icon i {
+        color: #fff;
+        font-size: 1rem;
+      }
+
+      .logo-text {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--dark);
+        letter-spacing: -0.5px;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 0.3rem;
+        align-items: center;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 500;
+        font-size: 0.95rem;
+        padding: 0.55rem 1.1rem;
+        border-radius: 8px;
+        transition: all 0.25s ease;
+      }
+
+      nav ul li a:hover {
+        color: var(--green);
+        background: var(--green-light);
+      }
+
+      nav ul li a .chevron {
+        font-size: 0.65rem;
+        margin-left: 0.3rem;
+        opacity: 0.5;
+      }
+
+      .nav-cta {
+        background: var(--green) !important;
+        color: #fff !important;
+        padding: 0.6rem 1.5rem !important;
+        border-radius: 25px !important;
+        font-weight: 600 !important;
+        transition: all 0.3s ease !important;
+        box-shadow: 0 2px 12px rgba(0, 166, 81, 0.25);
+      }
+
+      .nav-cta:hover {
+        background: var(--green-dark) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 18px rgba(0, 166, 81, 0.35) !important;
+      }
+
+      .nav-divider {
+        width: 1px;
+        height: 28px;
+        background: var(--border);
+        margin: 0 0.5rem;
+      }
+
+      /* ===== HERO ===== */
+      .hero {
+        text-align: center;
+        padding: 5rem 2rem 2rem;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.15;
+        color: var(--dark);
+        letter-spacing: -1.5px;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero h1 .highlight {
+        color: var(--green);
+      }
+
+      .hero h1 .highlight-purple {
+        color: var(--purple);
+      }
+
+      .hero-subtitle {
+        font-size: 1.15rem;
+        color: var(--text-light);
+        line-height: 1.75;
+        max-width: 680px;
+        margin: 0 auto 2.5rem;
+        font-weight: 400;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 4rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.85rem 2rem;
+        border-radius: 30px;
+        font-family: "Inter", sans-serif;
+        font-weight: 600;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: none;
+      }
+
+      .btn-primary {
+        background: var(--green);
+        color: #fff;
+        box-shadow: 0 4px 18px rgba(0, 166, 81, 0.3);
+      }
+
+      .btn-primary:hover {
+        background: var(--green-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 24px rgba(0, 166, 81, 0.4);
+      }
+
+      .btn-secondary {
+        background: #fff;
+        color: var(--dark);
+        border: 2px solid var(--border);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--green);
+        color: var(--green);
+        transform: translateY(-3px);
+      }
+
+      /* ===== HERO IMAGE / DASHBOARD PREVIEW ===== */
+      .hero-image-wrapper {
+        position: relative;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 2rem 4rem;
+      }
+
+      .dashboard-preview {
+        width: 100%;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow:
+          0 20px 80px rgba(0, 0, 0, 0.12),
+          0 4px 20px rgba(0, 0, 0, 0.06);
+        border: 1px solid var(--border);
+        position: relative;
+      }
+
+      .dashboard-mockup {
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      .mockup-topbar {
+        background: linear-gradient(135deg, var(--green), #00c45a);
+        padding: 0.8rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .mockup-dots {
+        display: flex;
+        gap: 6px;
+      }
+
+      .mockup-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.4);
+      }
+
+      .mockup-dots span:first-child {
+        background: #ff5f57;
+      }
+      .mockup-dots span:nth-child(2) {
+        background: #ffbd2e;
+      }
+      .mockup-dots span:nth-child(3) {
+        background: #28ca41;
+      }
+
+      .mockup-nav {
+        display: flex;
+        gap: 1.5rem;
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      .mockup-body {
+        padding: 1.5rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 1rem;
+        min-height: 280px;
+      }
+
+      .mockup-card {
+        background: var(--bg-light);
+        border-radius: 12px;
+        padding: 1.2rem;
+        border: 1px solid var(--border);
+      }
+
+      .mockup-card-title {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-light);
+        margin-bottom: 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .mockup-card-title i {
+        color: var(--green);
+        font-size: 0.85rem;
+      }
+
+      .mockup-card-value {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 0.3rem;
+      }
+
+      .mockup-card-change {
+        font-size: 0.75rem;
+        color: var(--green);
+        font-weight: 600;
+      }
+
+      .mockup-bar {
+        height: 8px;
+        background: #eee;
+        border-radius: 4px;
+        margin-top: 0.6rem;
+        overflow: hidden;
+      }
+
+      .mockup-bar-fill {
+        height: 100%;
+        border-radius: 4px;
+        background: linear-gradient(90deg, var(--green), #00c45a);
+      }
+
+      .mockup-list-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #eee;
+        font-size: 0.78rem;
+        color: var(--text);
+      }
+
+      .mockup-list-item:last-child {
+        border: none;
+      }
+
+      .mockup-badge {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.6rem;
+        border-radius: 12px;
+        font-weight: 600;
+      }
+
+      .badge-green {
+        background: var(--green-light);
+        color: var(--green);
+      }
+      .badge-purple {
+        background: #f0e6ff;
+        color: var(--purple);
+      }
+      .badge-orange {
+        background: #fff3e6;
+        color: #e67e22;
+      }
+
+      /* Floating decoration circles */
+      .float-circle {
+        position: absolute;
+        border-radius: 50%;
+        z-index: -1;
+      }
+
+      .float-circle-1 {
+        width: 120px;
+        height: 120px;
+        background: var(--green-light);
+        top: -30px;
+        left: -40px;
+        animation: float 5s ease-in-out infinite;
+      }
+
+      .float-circle-2 {
+        width: 80px;
+        height: 80px;
+        background: #f0e6ff;
+        bottom: 20px;
+        right: -20px;
+        animation: float 4s ease-in-out infinite 1s;
+      }
+
+      /* ===== TRUSTED BY / LOGOS ===== */
+      .trusted-section {
+        text-align: center;
+        padding: 3rem 2rem;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        background: var(--bg-light);
+      }
+
+      .trusted-section p {
+        font-size: 0.85rem;
+        color: var(--text-light);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 1.5rem;
+      }
+
+      .trusted-logos {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 3rem;
+        flex-wrap: wrap;
+        opacity: 0.5;
+      }
+
+      .trusted-logos span {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--text-light);
+        letter-spacing: -0.5px;
+      }
+
+      /* ===== FEATURES SECTION ===== */
+      .features {
+        padding: 6rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      .section-badge {
+        display: inline-block;
+        background: var(--green-light);
+        color: var(--green);
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 0.4rem 1.2rem;
+        border-radius: 20px;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .section-header h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--dark);
+        letter-spacing: -1px;
+        margin-bottom: 1rem;
+      }
+
+      .section-header h2 span {
+        color: var(--green);
+      }
+
+      .section-header p {
+        font-size: 1.1rem;
+        color: var(--text-light);
+        max-width: 550px;
+        margin: 0 auto;
+        line-height: 1.7;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+
+      .feature-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 2.2rem;
+        border: 1px solid var(--border);
+        transition: all 0.35s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .feature-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--green);
+        transform: scaleX(0);
+        transition: transform 0.35s ease;
+        transform-origin: left;
+      }
+
+      .feature-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+        border-color: transparent;
+      }
+
+      .feature-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.3rem;
+        font-size: 1.4rem;
+      }
+
+      .icon-green {
+        background: var(--green-light);
+        color: var(--green);
+      }
+      .icon-purple {
+        background: #f0e6ff;
+        color: var(--purple);
+      }
+      .icon-orange {
+        background: #fff3e6;
+        color: #e67e22;
+      }
+      .icon-blue {
+        background: #e6f0ff;
+        color: #2e86de;
+      }
+      .icon-pink {
+        background: #ffe6f0;
+        color: #e84393;
+      }
+      .icon-teal {
+        background: #e6fff5;
+        color: #00b894;
+      }
+
+      .feature-card h3 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 0.7rem;
+        color: var(--dark);
+      }
+
+      .feature-card p {
+        font-size: 0.95rem;
+        color: var(--text-light);
+        line-height: 1.7;
+      }
+
+      /* ===== STATS BANNER ===== */
+      .stats-banner {
+        background: linear-gradient(135deg, var(--dark), #2d2d50);
+        padding: 4rem 2rem;
+      }
+
+      .stats-grid {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        text-align: center;
+      }
+
+      .stat-item .stat-number {
+        font-size: 2.8rem;
+        font-weight: 800;
+        color: var(--green);
+        letter-spacing: -1px;
+      }
+
+      .stat-item .stat-label {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 0.3rem;
+        font-weight: 400;
+      }
+
+      /* ===== SOLUTIONS (About) ===== */
+      .solutions {
+        padding: 6rem 2rem;
+        background: var(--bg-light);
+      }
+
+      .solution-row {
+        max-width: 1100px;
+        margin: 0 auto 4rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .solution-row:last-child {
+        margin-bottom: 0;
+      }
+
+      .solution-row.reverse .solution-text {
+        order: 2;
+      }
+      .solution-row.reverse .solution-visual {
+        order: 1;
+      }
+
+      .solution-text .solution-badge {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.35rem 1rem;
+        border-radius: 15px;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .solution-text h3 {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--dark);
+        margin-bottom: 1rem;
+        letter-spacing: -0.5px;
+        line-height: 1.2;
+      }
+
+      .solution-text p {
+        font-size: 1rem;
+        color: var(--text-light);
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+      }
+
+      .solution-features {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+
+      .solution-features li {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-size: 0.95rem;
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .solution-features li i {
+        color: var(--green);
+        font-size: 0.85rem;
+        width: 22px;
+        height: 22px;
+        background: var(--green-light);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .solution-visual {
+        background: #fff;
+        border-radius: 20px;
+        padding: 2rem;
+        border: 1px solid var(--border);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+      }
+
+      .visual-header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .visual-header i {
+        color: var(--green);
+      }
+
+      .visual-header span {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--dark);
+      }
+
+      .visual-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.7rem 0;
+        border-bottom: 1px solid #f0f0f5;
+        font-size: 0.85rem;
+        color: var(--text);
+      }
+
+      .visual-row:last-child {
+        border: none;
+      }
+
+      /* ===== CTA SECTION ===== */
+      .cta-section {
+        padding: 6rem 2rem;
+        text-align: center;
+        background: #fff;
+      }
+
+      .cta-box {
+        max-width: 700px;
+        margin: 0 auto;
+        background: linear-gradient(135deg, var(--green), #00c45a);
+        border-radius: 24px;
+        padding: 4rem 3rem;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-box::before {
+        content: "";
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+        top: -100px;
+        right: -80px;
+      }
+
+      .cta-box::after {
+        content: "";
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 50%;
+        bottom: -60px;
+        left: -60px;
+      }
+
+      .cta-box h2 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        position: relative;
+        letter-spacing: -0.5px;
+      }
+
+      .cta-box p {
+        font-size: 1.05rem;
+        opacity: 0.9;
+        margin-bottom: 2rem;
+        line-height: 1.7;
+        position: relative;
+      }
+
+      .btn-white {
+        background: #fff;
+        color: var(--green);
+        padding: 0.9rem 2.2rem;
+        font-weight: 700;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+        position: relative;
+      }
+
+      .btn-white:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        background: var(--dark);
+        padding: 4rem 2rem 2rem;
+      }
+
+      .footer-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 3rem;
+        padding-bottom: 3rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .footer-brand .logo-text {
+        color: #fff;
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .footer-brand .logo-text .logo-icon {
+        width: 30px;
+        height: 30px;
+      }
+
+      .footer-brand p {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.9rem;
+        line-height: 1.7;
+        max-width: 300px;
+      }
+
+      .footer-col h4 {
+        color: #fff;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      .footer-col ul li a {
+        color: rgba(255, 255, 255, 0.5);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: all 0.25s ease;
+      }
+
+      .footer-col ul li a:hover {
+        color: var(--green);
+        padding-left: 3px;
+      }
+
+      .footer-bottom {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-top: 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .footer-bottom p {
+        color: rgba(255, 255, 255, 0.35);
+        font-size: 0.85rem;
+      }
+
+      .footer-social {
+        display: flex;
+        gap: 0.8rem;
+      }
+
+      .footer-social a {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 1rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .footer-social a:hover {
+        background: var(--green);
+        color: #fff;
+        transform: translateY(-3px);
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 1024px) {
+        .features-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1rem;
+        }
+
+        .nav-container {
+          flex-direction: column;
+          gap: 0.8rem;
+        }
+
+        nav ul {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 0.2rem;
+        }
+
+        .nav-divider {
+          display: none;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .solution-row {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .solution-row.reverse .solution-text {
+          order: 1;
+        }
+        .solution-row.reverse .solution-visual {
+          order: 2;
+        }
+
+        .mockup-body {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          gap: 1rem;
+          text-align: center;
+        }
+
+        .cta-box {
+          padding: 3rem 1.5rem;
+        }
+
+        .cta-box h2 {
+          font-size: 1.6rem;
+        }
+
+        .section-header h2 {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
   </head>
-  <body></body>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+      <div class="nav-container">
+        <a href="#" class="logo">
+          <div class="logo-icon"><i class="fas fa-seedling"></i></div>
+          <span class="logo-text">sprout</span>
+        </a>
+        <nav>
+          <ul>
+            <li>
+              <a href="#features"
+                >Why Sprout <i class="fas fa-chevron-down chevron"></i
+              ></a>
+            </li>
+            <li>
+              <a href="#solutions"
+                >Solutions <i class="fas fa-chevron-down chevron"></i
+              ></a>
+            </li>
+            <li>
+              <a href="#stats"
+                >Industries <i class="fas fa-chevron-down chevron"></i
+              ></a>
+            </li>
+            <li>
+              <a href="#cta"
+                >Resources <i class="fas fa-chevron-down chevron"></i
+              ></a>
+            </li>
+            <li><div class="nav-divider"></div></li>
+            <li><a href="#cta" class="nav-cta">Book a Meeting</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <h1 class="anim-up d1">
+        The <span class="highlight">People-First</span>
+        <span class="highlight-purple">AI platform</span> for Payroll,
+        Compliance, and Work.
+      </h1>
+      <p class="hero-subtitle anim-up d2">
+        Empower your people to succeed with Sprout's AI-Enhanced HR, Payroll and
+        Embedded Finance Solutions designed to simplify work and elevate
+        performance.
+      </p>
+      <div class="hero-buttons anim-up d3">
+        <a href="#cta" class="btn btn-primary">
+          <i class="fas fa-calendar-check"></i> Book a Meeting
+        </a>
+        <a href="#features" class="btn btn-secondary">
+          <i class="fas fa-play-circle"></i> Watch Demo
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== DASHBOARD PREVIEW ===== -->
+    <div class="hero-image-wrapper anim-scale d4">
+      <div class="float-circle float-circle-1"></div>
+      <div class="float-circle float-circle-2"></div>
+      <div class="dashboard-preview">
+        <div class="dashboard-mockup">
+          <div class="mockup-topbar">
+            <div class="mockup-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="mockup-nav">
+              <span>Ecosystem Dashboard</span>
+              <span>Finances</span>
+              <span>App Center</span>
+              <span>My Requests</span>
+            </div>
+            <div></div>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-card">
+              <div class="mockup-card-title">
+                <i class="fas fa-robot"></i> Hi, I'm Sidekick!
+              </div>
+              <p
+                style="
+                  font-size: 0.8rem;
+                  color: var(--text-light);
+                  margin-bottom: 0.6rem;
+                "
+              >
+                I'm here to help you find info, manage tasks, or check records.
+              </p>
+              <div class="mockup-bar">
+                <div class="mockup-bar-fill" style="width: 70%"></div>
+              </div>
+              <div style="margin-top: 0.8rem">
+                <div class="mockup-list-item">
+                  <span>View my missing logs</span>
+                  <span class="mockup-badge badge-green">Quick</span>
+                </div>
+                <div class="mockup-list-item">
+                  <span>Check leave balance</span>
+                  <span class="mockup-badge badge-purple">AI</span>
+                </div>
+              </div>
+            </div>
+            <div class="mockup-card">
+              <div class="mockup-card-title">
+                <i class="fas fa-clock"></i> Attendance
+              </div>
+              <div class="mockup-list-item">
+                <span>03/04/26</span>
+                <span style="color: var(--green); font-weight: 600"
+                  >IN 08:00 AM</span
+                >
+              </div>
+              <div class="mockup-list-item">
+                <span>03/04/26</span>
+                <span style="color: #e67e22; font-weight: 600"
+                  >OUT 07:04 PM</span
+                >
+              </div>
+              <div class="mockup-list-item">
+                <span>03/03/26</span>
+                <span style="color: var(--green); font-weight: 600"
+                  >IN 08:30 AM</span
+                >
+              </div>
+              <div class="mockup-list-item">
+                <span>03/03/26</span>
+                <span style="color: #e67e22; font-weight: 600"
+                  >OUT 07:04 PM</span
+                >
+              </div>
+            </div>
+            <div class="mockup-card">
+              <div class="mockup-card-title">
+                <i class="fas fa-wallet"></i> Finances
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 0.7rem;
+                "
+              >
+                <div>
+                  <div
+                    style="
+                      font-weight: 700;
+                      color: var(--dark);
+                      font-size: 0.9rem;
+                    "
+                  >
+                    ReadyCash
+                  </div>
+                  <div style="font-size: 0.72rem; color: var(--text-light)">
+                    Salary advance
+                  </div>
+                </div>
+                <span class="mockup-badge badge-green">Get Cash</span>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <div>
+                  <div
+                    style="
+                      font-weight: 700;
+                      color: var(--dark);
+                      font-size: 0.9rem;
+                    "
+                  >
+                    ReadyWage
+                  </div>
+                  <div style="font-size: 0.72rem; color: var(--text-light)">
+                    Earned wage access
+                  </div>
+                </div>
+                <span class="mockup-badge badge-purple">Get Wage</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TRUSTED BY ===== -->
+    <section class="trusted-section reveal">
+      <p>Trusted by leading companies across Asia</p>
+      <div class="trusted-logos">
+        <span>Jollibee</span>
+        <span>Accenture</span>
+        <span>Globe</span>
+        <span>SM Group</span>
+        <span>Ayala</span>
+        <span>BDO</span>
+      </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section id="features" class="features">
+      <div class="section-header reveal">
+        <div class="section-badge">Why Sprout</div>
+        <h2>Everything you need to <span>manage people</span></h2>
+        <p>
+          A unified platform that brings together HR, payroll, compliance, and
+          finance tools in one seamless experience.
+        </p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon icon-green">
+            <i class="fas fa-money-bill-wave"></i>
+          </div>
+          <h3>Payroll Processing</h3>
+          <p>
+            Automate payroll calculations, tax computations, and compliance with
+            local regulations seamlessly.
+          </p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon icon-purple">
+            <i class="fas fa-users-cog"></i>
+          </div>
+          <h3>HR Management</h3>
+          <p>
+            Manage employee data, onboarding, offboarding, and everything in
+            between from one dashboard.
+          </p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon icon-orange">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h3>Time & Attendance</h3>
+          <p>
+            Track hours, shifts, overtime, and absences with real-time
+            visibility across your entire workforce.
+          </p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon icon-blue">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Compliance</h3>
+          <p>
+            Stay compliant with ever-changing labor laws, tax regulations, and
+            government mandates automatically.
+          </p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon icon-pink">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>Performance</h3>
+          <p>
+            Set goals, conduct reviews, and drive continuous improvement with
+            data-driven performance tools.
+          </p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon icon-teal"><i class="fas fa-robot"></i></div>
+          <h3>AI Sidekick</h3>
+          <p>
+            Your personal AI assistant that answers questions, automates tasks,
+            and gives smart recommendations.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STATS BANNER ===== -->
+    <section id="stats" class="stats-banner">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Enterprise Clients</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-number">2M+</div>
+          <div class="stat-label">Employees Managed</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-number">99.9%</div>
+          <div class="stat-label">Uptime Guarantee</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-number">15+</div>
+          <div class="stat-label">Years in Business</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SOLUTIONS ===== -->
+    <section id="solutions" class="solutions">
+      <div class="section-header reveal" style="margin-bottom: 4rem">
+        <div class="section-badge">Solutions</div>
+        <h2>Built for the way <span>you work</span></h2>
+        <p>
+          Powerful solutions that adapt to your business needs and scale as you
+          grow.
+        </p>
+      </div>
+
+      <div class="solution-row reveal">
+        <div class="solution-text">
+          <div
+            class="solution-badge"
+            style="background: var(--green-light); color: var(--green)"
+          >
+            Payroll
+          </div>
+          <h3>Accurate, compliant payroll every time</h3>
+          <p>
+            Process payroll in minutes, not days. Automate tax calculations,
+            generate payslips, and ensure compliance with local regulations —
+            all in one click.
+          </p>
+          <ul class="solution-features">
+            <li><i class="fas fa-check"></i> Auto tax computation & filing</li>
+            <li><i class="fas fa-check"></i> Multi-entity payroll support</li>
+            <li><i class="fas fa-check"></i> Real-time payroll analytics</li>
+            <li><i class="fas fa-check"></i> Government compliance built-in</li>
+          </ul>
+        </div>
+        <div class="solution-visual">
+          <div class="visual-header">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <span>Payroll Summary — March 2026</span>
+          </div>
+          <div class="visual-row">
+            <span>Gross Pay</span><strong>₱ 2,450,000</strong>
+          </div>
+          <div class="visual-row">
+            <span>Deductions</span
+            ><strong style="color: #e67e22">₱ 385,200</strong>
+          </div>
+          <div class="visual-row">
+            <span>Net Pay</span
+            ><strong style="color: var(--green)">₱ 2,064,800</strong>
+          </div>
+          <div class="visual-row">
+            <span>Employees</span><strong>156</strong>
+          </div>
+          <div class="visual-row">
+            <span>Status</span
+            ><span class="mockup-badge badge-green">Processed</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="solution-row reverse reveal">
+        <div class="solution-text">
+          <div
+            class="solution-badge"
+            style="background: #f0e6ff; color: var(--purple)"
+          >
+            HR
+          </div>
+          <h3>Your entire workforce, one platform</h3>
+          <p>
+            From hiring to retiring, manage every aspect of your employee
+            lifecycle with powerful tools and intuitive workflows.
+          </p>
+          <ul class="solution-features">
+            <li><i class="fas fa-check"></i> Employee self-service portal</li>
+            <li><i class="fas fa-check"></i> Leave & benefits management</li>
+            <li><i class="fas fa-check"></i> Digital document management</li>
+            <li><i class="fas fa-check"></i> Org chart & team structure</li>
+          </ul>
+        </div>
+        <div class="solution-visual">
+          <div class="visual-header">
+            <i class="fas fa-users"></i>
+            <span>Pending Requests</span>
+          </div>
+          <div class="visual-row">
+            <span>Maria Santos — Leave</span
+            ><span class="mockup-badge badge-orange">Pending</span>
+          </div>
+          <div class="visual-row">
+            <span>Juan Cruz — Overtime</span
+            ><span class="mockup-badge badge-green">Approved</span>
+          </div>
+          <div class="visual-row">
+            <span>Ana Reyes — WFH</span
+            ><span class="mockup-badge badge-purple">Review</span>
+          </div>
+          <div class="visual-row">
+            <span>Carlos Garcia — Leave</span
+            ><span class="mockup-badge badge-orange">Pending</span>
+          </div>
+          <div class="visual-row">
+            <span>Lea Torres — Transfer</span
+            ><span class="mockup-badge badge-green">Approved</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section id="cta" class="cta-section">
+      <div class="cta-box reveal">
+        <h2>Ready to transform your workplace?</h2>
+        <p>
+          Join 500+ companies already using Sprout to simplify HR, payroll, and
+          compliance.
+        </p>
+        <a href="#" class="btn btn-white"
+          ><i class="fas fa-calendar-check"></i> Book a Meeting</a
+        >
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-text">
+            <div class="logo-icon">
+              <i class="fas fa-seedling" style="font-size: 0.8rem"></i>
+            </div>
+            sprout
+          </div>
+          <p>
+            Empowering people to succeed with AI-enhanced HR, Payroll, and
+            Embedded Finance Solutions.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Solutions</h4>
+          <ul>
+            <li><a href="#">Payroll</a></li>
+            <li><a href="#">HR Management</a></li>
+            <li><a href="#">Time & Attendance</a></li>
+            <li><a href="#">Performance</a></li>
+            <li><a href="#">Compliance</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">API Docs</a></li>
+            <li><a href="#">Webinars</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sprout Solutions. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+      // Header shadow on scroll
+      const header = document.getElementById("header");
+      window.addEventListener("scroll", () => {
+        header.classList.toggle("scrolled", window.scrollY > 10);
+      });
+
+      // Reveal on scroll
+      const revealEls = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -60px 0px" },
+      );
+
+      revealEls.forEach((el) => observer.observe(el));
+
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    </script>
+  </body>
 </html>
